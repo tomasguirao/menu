@@ -8,111 +8,77 @@
 <meta name="apple-mobile-web-app-title" content="Menú Semanal">
 <title>Menú Semanal</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  :root{
-    --bg:#f9f8f6;
-    --surface:#ffffff;
-    --border:#e8e6e0;
-    --text:#1a1a1a;
-    --muted:#888;
-    --hint:#bbb;
-    --accent:#1a6ef5;
-    --accent-bg:#eef3fe;
-    --success:#2d9e6b;
-    --success-bg:#eaf6f1;
-    --danger-bg:#fef0ee;
-    --danger:#c0392b;
-    --warn-bg:#fef9ee;
-  }
-  html,body{height:100%;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);font-size:15px;}
-  .app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
-
-  /* Header */
-  .header{padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;}
-  .header-title{font-size:20px;font-weight:500;}
-  .header-sub{font-size:12px;color:var(--muted);margin-top:2px;}
-  .week-badge{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--accent-bg);color:var(--accent);font-weight:500;}
-
-  /* Bottom nav */
-  .bottom-nav{display:flex;border-top:1px solid var(--border);background:var(--surface);position:sticky;bottom:0;z-index:10;}
-  .bnav-btn{flex:1;padding:14px 0 18px;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-family:inherit;}
-  .bnav-btn.on{color:var(--accent);}
-  .bnav-icon{font-size:20px;line-height:1;}
-  .bnav-btn.on .bnav-icon{transform:scale(1.1);}
-
-  /* Screens */
-  .screen{display:none;flex:1;padding:16px 20px 20px;overflow-y:auto;}
-  .screen.on{display:block;}
-
-  /* Day section */
-  .day-head{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px;}
-  .day-head:first-child{margin-top:4px;}
-  .meal-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s;}
-  .meal-card:active{background:#f5f5f3;}
-  .meal-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
-  .meal-dot.cena{background:var(--border);}
-  .meal-info{flex:1;min-width:0;}
-  .meal-tipo{font-size:11px;color:var(--hint);margin-bottom:1px;}
-  .meal-nombre{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .meal-arrow{font-size:18px;color:var(--hint);}
-  .meal-card.off{opacity:.35;}
-  .meal-card.off .meal-nombre{text-decoration:line-through;}
-
-  /* Alt picker */
-  .back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--accent);cursor:pointer;margin-bottom:16px;padding:4px 0;}
-  .panel-title{font-size:17px;font-weight:500;margin-bottom:4px;}
-  .panel-sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
-  .alt-group-label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
-  .alt-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;}
-  .alt-card:active{background:#f5f5f3;}
-  .alt-name{flex:1;font-size:14px;font-weight:500;}
-  .alt-min{font-size:12px;color:var(--muted);}
-  .keep-btn{width:100%;margin-top:8px;padding:13px;border:1px solid var(--border);border-radius:12px;background:transparent;font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer;}
-  .keep-btn:active{background:#f5f5f3;}
-
-  /* Confirm bar */
-  .confirm-bar{margin-top:20px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
-  .confirm-bar-txt{font-size:13px;color:var(--muted);margin-bottom:12px;}
-  .confirm-bar-txt span{color:var(--text);font-weight:500;}
-  .btn-confirm{width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:white;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;}
-  .btn-confirm:active{opacity:.85;}
-
-  /* Recipe */
-  .recipe-meta-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
-  .recipe-tag{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--accent-bg);color:var(--accent);}
-  .sec-label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 10px;}
-  .ing-item{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
-  .ing-item:last-child{border-bottom:none;}
-  .step-item{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
-  .step-num{width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-  .step-txt{font-size:14px;line-height:1.55;padding-top:3px;}
-
-  /* Lista */
-  .cat-label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px;}
-  .cat-label:first-child{margin-top:4px;}
-  .shop-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer;transition:opacity .15s;}
-  .shop-item.done{opacity:.4;}
-  .shop-item.done .shop-txt{text-decoration:line-through;}
-  .cb{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-  .cb.ticked{background:var(--accent);border-color:var(--accent);}
-  .cb.ticked::after{content:'';display:block;width:5px;height:9px;border:2px solid white;border-top:none;border-left:none;transform:rotate(42deg) translate(-1px,-2px);}
-  .shop-txt{font-size:14px;font-weight:500;flex:1;}
-  .reset-btn{width:100%;margin-top:16px;padding:13px;border:1px solid var(--border);border-radius:12px;background:transparent;font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer;}
-  .reset-btn:active{background:#f5f5f3;}
-
-  /* Tips */
-  .tip-card{padding:14px 16px;border-radius:14px;margin-bottom:10px;}
-  .tip-card.info{background:var(--accent-bg);}
-  .tip-card.success{background:var(--success-bg);}
-  .tip-card.warn{background:var(--warn-bg);}
-  .tip-card.danger{background:var(--danger-bg);}
-  .tip-title{font-size:13px;font-weight:500;margin-bottom:4px;}
-  .tip-card.info .tip-title{color:var(--accent);}
-  .tip-card.success .tip-title{color:var(--success);}
-  .tip-card.danger .tip-title{color:var(--danger);}
-  .tip-card.warn .tip-title{color:#9a6f00;}
-  .tip-txt{font-size:13px;line-height:1.55;color:#444;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{--bg:#f9f8f6;--surface:#fff;--border:#e8e6e0;--text:#1a1a1a;--muted:#888;--hint:#bbb;--accent:#1a6ef5;--accent-bg:#eef3fe;--success:#2d9e6b;--success-bg:#eaf6f1;--danger:#c0392b;--danger-bg:#fef0ee;--warn-bg:#fef9ee;}
+html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);font-size:15px;}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+.header{padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;}
+.header-title{font-size:20px;font-weight:600;}
+.header-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.week-badge{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--accent-bg);color:var(--accent);font-weight:500;}
+.bottom-nav{display:flex;border-top:1px solid var(--border);background:var(--surface);position:sticky;bottom:0;z-index:10;}
+.bnav-btn{flex:1;padding:12px 0 16px;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);font-family:inherit;}
+.bnav-btn.on{color:var(--accent);}
+.bnav-icon{font-size:20px;line-height:1;}
+.screen{display:none;flex:1;padding:16px 20px 24px;overflow-y:auto;}
+.screen.on{display:block;}
+.day-head{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px;}
+.day-head:first-child{margin-top:4px;}
+.meal-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;}
+.meal-card:active{background:#f5f5f3;}
+.meal-card.mini{padding:8px 14px;margin-top:-4px;margin-bottom:8px;opacity:.55;}
+.meal-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.meal-dot.cena{background:var(--border);}
+.meal-info{flex:1;min-width:0;}
+.meal-tipo{font-size:11px;color:var(--hint);margin-bottom:1px;}
+.meal-nombre{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.meal-arrow{font-size:16px;color:var(--hint);}
+.confirm-bar{margin-top:20px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.confirm-bar-txt{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+.confirm-bar-txt span{color:var(--text);font-weight:600;}
+.btn-confirm{width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:white;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;}
+.btn-confirm:active{opacity:.85;}
+.btn-new{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:inherit;font-size:14px;cursor:pointer;margin-top:8px;}
+.btn-new:active{background:#f5f5f3;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--accent);cursor:pointer;margin-bottom:16px;padding:4px 0;}
+.panel-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.panel-sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.alt-group-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.alt-card{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;}
+.alt-card:active{background:#f5f5f3;}
+.alt-name{flex:1;font-size:14px;font-weight:500;}
+.alt-min{font-size:12px;color:var(--muted);flex-shrink:0;}
+.keep-btn{width:100%;margin-top:8px;padding:13px;border:1px solid var(--border);border-radius:12px;background:transparent;font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer;}
+.keep-btn:active{background:#f5f5f3;}
+.sec-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 10px;}
+.recipe-tag{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--accent-bg);color:var(--accent);margin-right:6px;display:inline-block;margin-bottom:16px;}
+.ing-item{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.ing-item:last-child{border-bottom:none;}
+.step-item{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.step-txt{font-size:14px;line-height:1.55;padding-top:3px;}
+.cat-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px;}
+.cat-label:first-child{margin-top:4px;}
+.shop-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer;}
+.shop-item.done{opacity:.4;}
+.shop-item.done .shop-txt{text-decoration:line-through;}
+.cb{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.cb.ticked{background:var(--accent);border-color:var(--accent);}
+.cb.ticked::after{content:'';display:block;width:5px;height:9px;border:2px solid white;border-top:none;border-left:none;transform:rotate(42deg) translate(-1px,-2px);}
+.shop-txt{font-size:14px;font-weight:500;flex:1;}
+.reset-btn{width:100%;margin-top:16px;padding:13px;border:1px solid var(--border);border-radius:12px;background:transparent;font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer;}
+.reset-btn:active{background:#f5f5f3;}
+.tip-card{padding:14px 16px;border-radius:14px;margin-bottom:10px;}
+.tip-card.info{background:var(--accent-bg);}
+.tip-card.success{background:var(--success-bg);}
+.tip-card.warn{background:var(--warn-bg);}
+.tip-card.danger{background:var(--danger-bg);}
+.tip-title{font-size:13px;font-weight:600;margin-bottom:4px;}
+.tip-card.info .tip-title{color:var(--accent);}
+.tip-card.success .tip-title{color:var(--success);}
+.tip-card.danger .tip-title{color:var(--danger);}
+.tip-card.warn .tip-title{color:#9a6f00;}
+.tip-txt{font-size:13px;line-height:1.55;color:#444;}
 </style>
 </head>
 <body>
@@ -125,233 +91,233 @@
     <div class="week-badge" id="weekBadge"></div>
   </div>
 
-  <!-- MENÚ SCREEN -->
-  <div id="s-menu" class="screen on">
-    <div id="menu-list"></div>
-    <div id="menu-confirm" class="confirm-bar" style="display:none;">
-      <div class="confirm-bar-txt" id="confirm-txt"></div>
-      <button class="btn-confirm" onclick="confirmar()">Ver lista de la compra</button>
-    </div>
-  </div>
-
-  <!-- ALT SCREEN -->
+  <div id="s-menu" class="screen on"><div id="menu-list"></div></div>
   <div id="s-alt" class="screen">
     <div class="back-btn" onclick="goScreen('menu')">← Volver</div>
     <div class="panel-title" id="alt-title"></div>
-    <div class="panel-sub" id="alt-sub"></div>
-    <div class="alt-group-label">Elige una alternativa</div>
+    <div class="panel-sub">Elige una alternativa o mantén el plato actual.</div>
+    <div class="alt-group-label">Alternativas</div>
     <div id="alt-options"></div>
-    <button class="keep-btn" id="keep-btn" onclick="keepOriginal()">Mantener el original</button>
+    <button class="keep-btn" onclick="goScreen('menu')">Mantener el actual</button>
   </div>
-
-  <!-- RECIPE SCREEN -->
   <div id="s-recipe" class="screen">
     <div class="back-btn" onclick="goScreen(recipeFrom)">← Volver</div>
     <div class="panel-title" id="r-title"></div>
-    <div class="recipe-meta-row" id="r-meta"></div>
+    <div id="r-meta"></div>
     <div class="sec-label">Ingredientes</div>
     <div id="r-ing"></div>
     <div class="sec-label">Pasos</div>
     <div id="r-steps"></div>
   </div>
-
-  <!-- LISTA SCREEN -->
   <div id="s-lista" class="screen">
     <div id="shop-content"></div>
     <button class="reset-btn" onclick="resetShop()">Desmarcar todo</button>
   </div>
-
-  <!-- TIPS SCREEN -->
   <div id="s-tips" class="screen">
-    <div class="tip-card info"><div class="tip-title">Prepara proteína de golpe</div><div class="tip-txt">El domingo cocina 3-4 pechugas o un lomo de salmón. Guárdalos en el frigo y tienes la base de la cena lista en 5 minutos cualquier día.</div></div>
-    <div class="tip-card success"><div class="tip-title">Lo que puedes comer sin límite</div><div class="tip-txt">Verduras de hoja (lechuga, espinacas, rúcula), pepino, calabacín, pimiento, tomate, brócoli, coliflor, champiñones. Sin restricción.</div></div>
+    <div class="tip-card info"><div class="tip-title">Prepara proteína de golpe</div><div class="tip-txt">El domingo cocina 3-4 pechugas o un lomo de salmón. Tienes la base de la cena lista en 5 minutos cualquier día.</div></div>
+    <div class="tip-card success"><div class="tip-title">Lo que puedes comer sin límite</div><div class="tip-txt">Verduras de hoja, pepino, calabacín, pimiento, tomate, brócoli, coliflor, champiñones. Sin restricción.</div></div>
     <div class="tip-card warn"><div class="tip-title">Huevos = tu mejor aliado</div><div class="tip-txt">Rápidos, baratos y saciantes. Tortilla, revuelto o fritos. En menos de 10 minutos tienes cena resuelta.</div></div>
     <div class="tip-card danger"><div class="tip-title">Evita esto</div><div class="tip-txt">Pan, pasta, arroz, patatas, legumbres, fruta azucarada, zumos, bollería. Una vez a la semana no pasa nada, pero no como hábito diario.</div></div>
-    <div class="tip-card info"><div class="tip-title">El truco para no pedir comida</div><div class="tip-txt">Ten siempre en casa: atún en lata, huevos, queso, jamón y una bolsa de ensalada. Con eso tienes cena en 5 minutos sin cocinar.</div></div>
+    <div class="tip-card info"><div class="tip-title">El truco para no pedir comida</div><div class="tip-txt">Ten siempre en casa: atún en lata, huevos, queso, jamón y bolsa de ensalada. Cena en 5 minutos sin cocinar.</div></div>
   </div>
 
-  <!-- Bottom nav -->
   <nav class="bottom-nav">
-    <button class="bnav-btn on" id="nav-menu" onclick="switchTab('menu')">
-      <span class="bnav-icon">📋</span>Menú
-    </button>
-    <button class="bnav-btn" id="nav-lista" onclick="switchTab('lista')">
-      <span class="bnav-icon">🛒</span>Lista
-    </button>
-    <button class="bnav-btn" id="nav-tips" onclick="switchTab('tips')">
-      <span class="bnav-icon">💡</span>Consejos
-    </button>
+    <button class="bnav-btn on" id="nav-menu" onclick="switchTab('menu')"><span class="bnav-icon">📋</span>Menú</button>
+    <button class="bnav-btn" id="nav-lista" onclick="switchTab('lista')"><span class="bnav-icon">🛒</span>Lista</button>
+    <button class="bnav-btn" id="nav-tips" onclick="switchTab('tips')"><span class="bnav-icon">💡</span>Consejos</button>
   </nav>
 </div>
 
 <script>
-const plan=[
-  {dia:"Lunes",   platos:[{tipo:"Almuerzo",n:"Tortilla de cebolla"},{tipo:"Cena",n:"Pechuga a la plancha con ensalada"}]},
-  {dia:"Martes",  platos:[{tipo:"Almuerzo",n:"Salmón al horno con espárragos"},{tipo:"Cena",n:"Revuelto de champiñones y jamón"}]},
-  {dia:"Miércoles",platos:[{tipo:"Almuerzo",n:"Ensalada de atún y aguacate"},{tipo:"Cena",n:"Filetes de ternera con pimientos"}]},
-  {dia:"Jueves",  platos:[{tipo:"Almuerzo",n:"Huevos revueltos con espinacas y feta"},{tipo:"Cena",n:"Tortilla de queso y jamón cocido"}]},
-  {dia:"Viernes", platos:[{tipo:"Almuerzo",n:"Lomo de cerdo a la plancha con champiñones"},{tipo:"Cena",n:"Atún a la plancha con tomate y aceitunas"}]},
+const platos=[
+  {id:1,n:"Tortilla de cebolla y queso",min:"10 min",ing:["3 huevos","½ cebolla","30g queso rallado","Aceite, sal"],pasos:["Pocha la cebolla 5 min a fuego medio.","Bate los huevos con queso y sal, añade la cebolla.","Cuaja en sartén antiadherente 3 min por lado."]},
+  {id:2,n:"Revuelto de champiñones y jamón",min:"8 min",ing:["3 huevos","100g champiñones laminados","50g jamón serrano","Aceite, sal"],pasos:["Saltea los champiñones con aceite 3 min.","Añade el jamón y rehoga 1 min.","Vierte los huevos batidos y remueve hasta cuajar."]},
+  {id:3,n:"Huevos fritos con jamón serrano",min:"7 min",ing:["2 huevos","3 lonchas jamón serrano","Aceite de oliva, sal"],pasos:["Calienta aceite en sartén.","Fríe los huevos al punto que te gusten.","Sirve con el jamón al lado."]},
+  {id:4,n:"Tortilla de espinacas y feta",min:"10 min",ing:["3 huevos","Puñado espinacas frescas","40g queso feta","Aceite, sal"],pasos:["Saltea las espinacas 2 min con aceite.","Bate los huevos, mezcla con espinacas y feta desmenuzado.","Cuaja en sartén 3 min por lado."]},
+  {id:5,n:"Revuelto de espárragos y gambas",min:"10 min",ing:["3 huevos","6 espárragos trigueros","80g gambas peladas","Ajo, aceite, sal"],pasos:["Saltea espárragos y gambas con ajo 4 min.","Añade los huevos batidos.","Remueve a fuego suave hasta cuajar."]},
+  {id:6,n:"Huevos al plato con chorizo",min:"10 min",ing:["2 huevos","2 rodajas chorizo","3 cdas tomate frito sin azúcar","Sal"],pasos:["Pon el chorizo en sartén, dora 2 min.","Casca los huevos encima, añade el tomate.","Cuaja tapado a fuego suave 4 min."]},
+  {id:7,n:"Tortilla de pimientos y atún",min:"10 min",ing:["3 huevos","½ pimiento rojo","1 lata atún","Aceite, sal"],pasos:["Saltea el pimiento en tiras 5 min.","Mezcla con huevos batidos y atún escurrido.","Cuaja en sartén 3 min por lado."]},
+  {id:8,n:"Revuelto de setas y jamón ibérico",min:"8 min",ing:["3 huevos","100g setas variadas","30g jamón ibérico","Aceite, sal, pimienta"],pasos:["Saltea las setas 4 min a fuego fuerte.","Añade el jamón y rehoga 1 min.","Vierte los huevos y remueve suavemente."]},
+  {id:9,n:"Pechuga a la plancha con ensalada",min:"12 min",ing:["1 pechuga de pollo","Bolsa ensalada variada","Aceite, limón, sal"],pasos:["Salpimienta la pechuga.","Plancha 5-6 min por lado a fuego medio-alto.","Aliña la ensalada y sirve junto."]},
+  {id:10,n:"Pollo al ajillo",min:"15 min",ing:["2 muslos de pollo deshuesados","4 dientes ajo","½ vaso vino blanco seco","Aceite, sal, perejil"],pasos:["Dora el pollo en aceite con los ajos laminados 5 min.","Añade el vino y deja reducir 8 min a fuego medio.","Espolvorea perejil y sirve."]},
+  {id:11,n:"Pechuga rellena de queso y jamón",min:"15 min",ing:["1 pechuga gruesa","2 lonchas jamón cocido","30g queso en lonchas","Aceite, sal, palillos"],pasos:["Abre la pechuga en libro y salpimenta.","Rellena con jamón y queso, cierra con palillos.","Plancha a fuego medio 6 min por lado."]},
+  {id:12,n:"Muslos de pollo al horno con hierbas",min:"20 min",ing:["2 muslos de pollo","Romero y tomillo","Ajo en polvo","Aceite, sal"],pasos:["Precalienta el horno a 200°C.","Aliña los muslos con hierbas, ajo en polvo y aceite.","Hornea 18-20 min hasta dorar."]},
+  {id:13,n:"Tiras de pollo con pimientos",min:"15 min",ing:["1 pechuga en tiras","1 pimiento rojo","1 pimiento verde","Ajo, aceite, sal"],pasos:["Saltea los pimientos en tiras 5 min.","Añade el pollo y cocina 8 min más.","Sirve todo junto."]},
+  {id:14,n:"Ensalada de pollo y aguacate",min:"10 min",ing:["1 pechuga cocida","1 aguacate","Tomate cherry","Lechuga, aceite, limón, sal"],pasos:["Trocea el pollo y el aguacate.","Mezcla con lechuga y tomates cherry.","Aliña con aceite y limón."]},
+  {id:15,n:"Salmón al horno con espárragos",min:"18 min",ing:["1 lomo de salmón","8 espárragos trigueros","Aceite, limón, sal"],pasos:["Precalienta el horno a 200°C.","Coloca salmón y espárragos en bandeja y aliña.","Hornea 14-16 min."]},
+  {id:16,n:"Salmón a la plancha con ensalada",min:"10 min",ing:["1 lomo de salmón","Bolsa ensalada variada","Aceite, limón, sal"],pasos:["Salpimienta el salmón.","Plancha 3-4 min por lado con un poco de aceite.","Sirve con la ensalada aliñada."]},
+  {id:17,n:"Merluza al horno con limón",min:"18 min",ing:["2 lomos de merluza","1 limón","2 dientes ajo, perejil","Aceite, sal"],pasos:["Precalienta el horno a 200°C.","Coloca la merluza en bandeja con ajo laminado, limón y aceite.","Hornea 15 min."]},
+  {id:18,n:"Dorada a la sal",min:"22 min",ing:["1 dorada entera (500g)","1 kg sal gorda","Aceite de oliva, limón"],pasos:["Precalienta el horno a 200°C.","Cubre la dorada completamente con sal gorda en bandeja.","Hornea 20 min, rompe la costra y sirve con aceite y limón."]},
+  {id:19,n:"Atún a la plancha con tomate y aceitunas",min:"10 min",ing:["1 filete atún fresco","1 tomate","Aceitunas negras","Aceite, orégano, sal"],pasos:["Plancha el atún 2-3 min por lado con sal.","Trocea el tomate y mézclalo con las aceitunas.","Aliña con aceite y orégano, sirve junto."]},
+  {id:20,n:"Bacalao al pil-pil express",min:"15 min",ing:["2 lomos bacalao desalado","4 dientes ajo","1 guindilla","Aceite de oliva generoso"],pasos:["Confita los ajos en aceite abundante a fuego muy suave 5 min.","Añade el bacalao con la piel hacia arriba 5 min.","Mueve la sartén en círculos para ligar la salsa."]},
+  {id:21,n:"Gambas al ajillo",min:"8 min",ing:["200g gambas peladas","3 dientes ajo","1 guindilla seca","Aceite, sal, perejil"],pasos:["Calienta aceite con ajo laminado y guindilla a fuego medio.","Añade las gambas cuando el ajo empiece a dorarse.","Cocina 2-3 min y espolvorea perejil."]},
+  {id:22,n:"Caballa con pimientos asados",min:"5 min",ing:["1 lata caballa en aceite","Pimientos asados (bote)","Aceitunas negras","Sal, pimienta"],pasos:["Escurre bien la caballa.","Coloca en plato con los pimientos y las aceitunas.","Salpimienta y listo, sin cocinar."]},
+  {id:23,n:"Ensalada de atún y aguacate",min:"5 min",ing:["1 lata atún","1 huevo cocido","½ aguacate","Tomate, lechuga, aceite, sal"],pasos:["Trocea todos los ingredientes.","Mezcla en un bol grande.","Aliña con aceite y sal al gusto."]},
+  {id:24,n:"Boquerones fritos con ensalada",min:"12 min",ing:["150g boquerones frescos","Harina de almendra","Aceite para freír","Limón, sal"],pasos:["Salpimienta los boquerones y pásalos por harina de almendra.","Fríe en aceite caliente 2 min por lado.","Sirve con limón y una ensalada."]},
+  {id:25,n:"Filetes de ternera con pimientos",min:"15 min",ing:["2 filetes de ternera","1 pimiento rojo","1 pimiento verde","Aceite, sal, pimienta"],pasos:["Saltea los pimientos en tiras a fuego medio 8 min.","Retíralos y en la misma sartén haz los filetes 2-3 min por lado.","Sirve los filetes con los pimientos encima."]},
+  {id:26,n:"Hamburguesa de ternera sin pan",min:"10 min",ing:["200g carne picada de ternera","Sal, pimienta, ajo en polvo","Lechuga, tomate, queso lonchas"],pasos:["Forma la hamburguesa y salpimenta bien.","Plancha 3-4 min por lado a fuego fuerte.","Sirve sobre hojas de lechuga con tomate y queso."]},
+  {id:27,n:"Lomo de cerdo con champiñones",min:"12 min",ing:["2 filetes lomo de cerdo","150g champiñones laminados","2 dientes ajo","Aceite, sal, pimienta"],pasos:["Saltea champiñones con ajo picado 5 min.","Plancha el lomo 3 min por lado en sartén aparte.","Sirve con los champiñones encima."]},
+  {id:28,n:"Solomillo de cerdo al roquefort",min:"15 min",ing:["200g solomillo de cerdo","50g queso roquefort","2 cdas nata líquida","Sal, pimienta"],pasos:["Plancha el solomillo en filetes 4-5 min por lado.","En el mismo sartén, funde el roquefort con la nata a fuego suave.","Sirve la salsa por encima de la carne."]},
+  {id:29,n:"Ternera con salsa de setas",min:"15 min",ing:["2 filetes de ternera","100g setas variadas","½ cebolla","Caldo de carne, aceite, sal"],pasos:["Saltea la cebolla y las setas 6 min.","Añade un chorrito de caldo y reduce 3 min.","Plancha los filetes y sirve con la salsa."]},
+  {id:30,n:"Albóndigas de ternera en salsa de tomate",min:"20 min",ing:["200g carne picada de ternera","1 huevo","Ajo, perejil picado","Tomate frito sin azúcar, sal"],pasos:["Mezcla la carne con huevo, ajo y perejil. Forma las albóndigas.","Dóralas en sartén con aceite 4 min.","Añade el tomate y cocina tapado 10 min."]},
+  {id:31,n:"Calabacín relleno de atún y queso",min:"18 min",ing:["1 calabacín grande","1 lata atún","1 huevo","Queso rallado, sal"],pasos:["Vacía el calabacín, pica la pulpa y saltea 3 min.","Mezcla atún, huevo y pulpa salteada. Rellena el calabacín.","Cubre con queso rallado y hornea 15 min a 180°C."]},
+  {id:32,n:"Pimientos rellenos de carne",min:"20 min",ing:["2 pimientos rojos","200g carne picada mixta","½ cebolla","Tomate frito sin azúcar, sal"],pasos:["Sofríe la cebolla con la carne picada 5 min.","Rellena los pimientos y coloca en bandeja con tomate.","Hornea 15 min a 180°C."]},
+  {id:33,n:"Brócoli con bacon crujiente",min:"12 min",ing:["200g brócoli","80g bacon en tiras","30g queso rallado","Aceite, sal"],pasos:["Cuece el brócoli al vapor o microondas 6 min.","Saltea el bacon en sartén seca hasta que esté crujiente.","Mezcla y espolvorea el queso rallado."]},
+  {id:34,n:"Espinacas salteadas con piñones",min:"8 min",ing:["200g espinacas frescas","30g piñones","2 dientes ajo","Aceite, sal"],pasos:["Dora los piñones en sartén seca 2 min.","Saltea el ajo con aceite 1 min.","Añade las espinacas y los piñones, saltea 3 min."]},
+  {id:35,n:"Berenjena gratinada con mozzarella",min:"20 min",ing:["1 berenjena","Tomate frito sin azúcar","1 bola mozzarella","Orégano, aceite, sal"],pasos:["Corta la berenjena en rodajas y saltea 5 min.","Alterna capas de berenjena, tomate y mozzarella en bandeja.","Espolvorea orégano y hornea 12 min a 180°C."]},
+  {id:36,n:"Ensalada de pollo con nueces y queso de cabra",min:"10 min",ing:["1 pechuga cocida","Lechuga variada","30g nueces","Queso de cabra, aceite, vinagre balsámico"],pasos:["Trocea el pollo en tiras.","Mezcla con lechuga, nueces y queso de cabra desmenuzado.","Aliña con aceite y un chorrito de vinagre."]},
+  {id:37,n:"Ensalada caprese con jamón",min:"5 min",ing:["2 tomates maduros","1 bola mozzarella","4 lonchas jamón serrano","Albahaca fresca, aceite, sal"],pasos:["Corta tomates y mozzarella en rodajas.","Alterna en el plato con el jamón serrano.","Aliña con aceite, sal y albahaca."]},
+  {id:38,n:"Ensalada de salmón ahumado y aguacate",min:"5 min",ing:["100g salmón ahumado","Rúcula","½ aguacate","Limón, aceite, sal, alcaparras"],pasos:["Coloca la rúcula como base en el plato.","Añade el salmón y el aguacate en láminas.","Aliña con limón y aceite, decora con alcaparras."]},
+  {id:39,n:"Ensalada templada de setas y queso de cabra",min:"12 min",ing:["150g setas variadas","Lechuga variada","Queso de cabra en rulo","Nueces, aceite, sal"],pasos:["Saltea las setas con aceite y sal 5 min.","Coloca sobre la lechuga con queso de cabra y nueces.","Aliña con el aceite sobrante de las setas."]},
+  {id:40,n:"Ensalada de pulpo con pimentón",min:"5 min",ing:["150g pulpo cocido","1 pimiento verde","1 tomate","Aceite, sal, pimentón dulce"],pasos:["Trocea el pulpo y las verduras en dados.","Mezcla todo en un bol.","Aliña con aceite, sal y pimentón generoso."]},
+  {id:41,n:"Queso fresco con tomate y orégano",min:"3 min",ing:["150g queso fresco","1 tomate grande","Aceite de oliva, orégano, sal"],pasos:["Corta el queso y el tomate en rodajas.","Alterna en el plato.","Aliña con aceite, sal y orégano."]},
+  {id:42,n:"Tabla de embutidos y quesos",min:"3 min",ing:["Jamón serrano","Lomo embuchado","Queso manchego curado","Aceitunas"],pasos:["Coloca todo en un plato o tabla de madera.","Añade pepinillos o cebolletas si tienes.","Listo, sin cocinar."]},
+  {id:43,n:"Gazpacho con huevo duro y jamón",min:"5 min",ing:["200ml gazpacho (sin pan)","1 huevo cocido","Jamón serrano picado","Aceite de oliva"],pasos:["Sirve el gazpacho frío en un bol.","Trocea el huevo duro y colócalo encima.","Añade el jamón picado y un hilo de aceite."]},
+  {id:44,n:"Ensalada de caballa y pepino",min:"5 min",ing:["1 lata caballa en aceite","Pepino","Tomate cherry","Aceitunas verdes, aceite, sal"],pasos:["Escurre la caballa.","Trocea el pepino y los tomates cherry.","Mezcla todo y aliña con aceite y sal."]},
+  {id:45,n:"Sopa de pollo con verduras",min:"15 min",ing:["300ml caldo de pollo","Pechuga cocida deshilachada","1 calabacín","1 zanahoria, sal"],pasos:["Calienta el caldo en un cazo hasta hervir.","Añade las verduras cortadas en dados y cuece 8 min.","Incorpora el pollo deshilachado y sirve."]},
+  {id:46,n:"Caldo de ternera con huevo escalfado",min:"10 min",ing:["300ml caldo de ternera","1 huevo fresco","Cebollino picado","Sal"],pasos:["Calienta el caldo hasta que empiece a hervir suave.","Casca el huevo con cuidado y baja el fuego al mínimo 3 min.","Espolvorea cebollino y sirve."]},
+  {id:47,n:"Sepia a la plancha con alioli",min:"12 min",ing:["200g sepia limpia","2 cdas alioli sin azúcar","Perejil picado","Aceite, sal, limón"],pasos:["Seca bien la sepia con papel de cocina.","Plancha a fuego fuerte 3-4 min por lado con sal.","Sirve con alioli al lado, perejil y limón."]},
+  {id:48,n:"Pavo a la plancha con aguacate",min:"10 min",ing:["1 filete de pavo","1 aguacate maduro","1 tomate","Aceite, limón, sal"],pasos:["Salpimienta el pavo y plancha 4 min por lado.","Corta el aguacate y el tomate.","Sirve el pavo con el aguacate aliñado al lado."]},
+  {id:49,n:"Costillas de cerdo al horno",min:"22 min",ing:["300g costillas de cerdo","Pimentón dulce","Ajo en polvo","Aceite, sal"],pasos:["Precalienta el horno a 200°C.","Aliña las costillas con pimentón, ajo en polvo, aceite y sal.","Hornea 20 min hasta que estén doradas y crujientes."]},
+  {id:50,n:"Rape con salsa verde",min:"15 min",ing:["200g rape en medallones","3 dientes ajo","Perejil abundante","½ vaso caldo de pescado, aceite, sal"],pasos:["Dora el ajo picado en aceite 1 min a fuego medio.","Añade el rape y el caldo, cuece tapado 8 min.","Espolvorea perejil generoso y sirve."]},
 ];
 
-const alternativas={
-  "Tortilla de cebolla":[{n:"Revuelto de espinacas y queso",min:"8 min"},{n:"Huevos fritos con pimientos",min:"8 min"},{n:"Tortilla de jamón y queso",min:"8 min"}],
-  "Pechuga a la plancha con ensalada":[{n:"Muslos de pollo al horno",min:"20 min"},{n:"Pavo a la plancha con tomate",min:"10 min"},{n:"Atún a la plancha con ensalada",min:"10 min"}],
-  "Salmón al horno con espárragos":[{n:"Merluza al horno con limón",min:"18 min"},{n:"Dorada a la sal",min:"20 min"},{n:"Caballa con pimientos asados",min:"5 min"}],
-  "Revuelto de champiñones y jamón":[{n:"Huevos fritos con jamón serrano",min:"7 min"},{n:"Tortilla de espinacas",min:"10 min"},{n:"Revuelto de espárragos",min:"8 min"}],
-  "Ensalada de atún y aguacate":[{n:"Ensalada de pollo y aguacate",min:"10 min"},{n:"Ensalada de caballa y tomate",min:"5 min"},{n:"Salpicón de marisco",min:"5 min"}],
-  "Filetes de ternera con pimientos":[{n:"Hamburguesa de ternera sin pan",min:"10 min"},{n:"Solomillo a la plancha",min:"10 min"},{n:"Pollo al ajillo",min:"15 min"}],
-  "Huevos revueltos con espinacas y feta":[{n:"Tortilla de espinacas",min:"10 min"},{n:"Revuelto de champiñones",min:"8 min"},{n:"Ensalada de atún y aguacate",min:"5 min"}],
-  "Tortilla de queso y jamón cocido":[{n:"Huevos al plato con tomate",min:"10 min"},{n:"Revuelto de jamón y pimientos",min:"8 min"},{n:"Tortilla de espinacas",min:"10 min"}],
-  "Lomo de cerdo a la plancha con champiñones":[{n:"Filetes de ternera con champiñones",min:"12 min"},{n:"Pollo al ajillo",min:"15 min"},{n:"Salmón a la plancha",min:"10 min"}],
-  "Atún a la plancha con tomate y aceitunas":[{n:"Huevos fritos con jamón",min:"7 min"},{n:"Queso fresco con tomate",min:"3 min"},{n:"Ensalada de atún en lata",min:"5 min"}],
-};
-
-const recetas={
-  "Tortilla de cebolla":{min:"10 min",ing:["3 huevos","½ cebolla","Aceite de oliva","Sal y pimienta"],pasos:["Pica la cebolla y pocha en sartén 5 min a fuego medio.","Bate los huevos con sal y añade la cebolla pochada.","Cuaja en sartén antiadherente 3 min por cada lado."]},
-  "Pechuga a la plancha con ensalada":{min:"12 min",ing:["1 pechuga de pollo","Bolsa de ensalada variada","Aceite, limón, sal"],pasos:["Salpimienta la pechuga.","Plancha 5-6 min por lado a fuego medio-alto.","Aliña la ensalada y sirve todo junto."]},
-  "Salmón al horno con espárragos":{min:"18 min",ing:["1 lomo de salmón","8 espárragos trigueros","Aceite, limón, sal"],pasos:["Precalienta el horno a 200°C.","Coloca el salmón y espárragos en bandeja y aliña con aceite y limón.","Hornea 14-16 minutos."]},
-  "Revuelto de champiñones y jamón":{min:"8 min",ing:["3 huevos","100g champiñones laminados","50g jamón serrano","Aceite y sal"],pasos:["Saltea los champiñones con un poco de aceite, 3 min.","Añade el jamón y rehoga 1 min más.","Vierte los huevos batidos y remueve hasta cuajar."]},
-  "Ensalada de atún y aguacate":{min:"5 min",ing:["1 lata de atún","1 huevo cocido","½ aguacate","Tomate, lechuga, aceite, sal"],pasos:["Trocea todos los ingredientes.","Mezcla en un bol.","Aliña con aceite y sal al gusto."]},
-  "Filetes de ternera con pimientos":{min:"15 min",ing:["2 filetes de ternera","1 pimiento rojo","1 pimiento verde","Aceite, sal, pimienta"],pasos:["Saltea los pimientos en tiras a fuego medio, 8 min.","Retíralos y en la misma sartén haz los filetes 2-3 min por lado.","Sirve los filetes con los pimientos encima."]},
-  "Huevos revueltos con espinacas y feta":{min:"8 min",ing:["3 huevos","Puñado de espinacas","40g queso feta","Aceite y sal"],pasos:["Saltea las espinacas con un poco de aceite, 2 min.","Añade los huevos batidos y remueve a fuego bajo.","Desmenuza el feta por encima al servir."]},
-  "Tortilla de queso y jamón cocido":{min:"8 min",ing:["3 huevos","30g queso rallado","2 lonchas jamón cocido","Aceite y sal"],pasos:["Bate los huevos con el queso rallado y una pizca de sal.","Calienta sartén con un poco de aceite.","Cuaja 2-3 min por lado y añade el jamón antes de doblar."]},
-  "Lomo de cerdo a la plancha con champiñones":{min:"12 min",ing:["2 filetes de lomo de cerdo","150g champiñones","2 dientes de ajo","Aceite, sal, pimienta"],pasos:["Saltea los champiñones con ajo picado, 5 min.","En otra sartén plancha el lomo 3 min por lado.","Sirve el lomo con los champiñones encima."]},
-  "Atún a la plancha con tomate y aceitunas":{min:"10 min",ing:["1 filete de atún fresco","1 tomate grande","Aceitunas negras","Aceite, sal, orégano"],pasos:["Plancha el atún 2-3 min por lado con un poco de aceite y sal.","Trocea el tomate y mezcla con las aceitunas.","Aliña con aceite y orégano, sirve junto al atún."]},
-  "Revuelto de espinacas y queso":{min:"8 min",ing:["3 huevos","Puñado de espinacas","30g queso rallado","Aceite y sal"],pasos:["Saltea espinacas 2 min.","Añade huevos batidos y remueve.","Espolvorea el queso al final."]},
-  "Huevos fritos con jamón serrano":{min:"7 min",ing:["2 huevos","3 lonchas jamón serrano","Aceite de oliva","Sal"],pasos:["Calienta aceite en sartén.","Fríe los huevos al punto que te gusten.","Coloca el jamón en el plato y sirve los huevos encima."]},
-  "Queso fresco con tomate y orégano":{min:"3 min",ing:["150g queso fresco","1 tomate grande","Aceite, orégano, sal"],pasos:["Corta el queso y el tomate en rodajas.","Alterna en el plato.","Aliña con aceite, sal y orégano."]},
-  "Ensalada de pollo y aguacate":{min:"10 min",ing:["1 pechuga cocida","1 aguacate","Tomate cherry","Lechuga, aceite, limón, sal"],pasos:["Trocea el pollo y el aguacate.","Mezcla con lechuga y tomates.","Aliña con aceite y limón."]},
-  "Caballa con pimientos asados":{min:"5 min",ing:["1 lata caballa en aceite","Pimientos asados (bote)","Aceitunas","Sal, pimienta"],pasos:["Escurre la caballa.","Coloca en plato con pimientos y aceitunas.","Salpimienta y listo."]},
-};
-
-const shopBase={
-  "Proteínas":["Pechugas de pollo (2 unid.)","Lomo de salmón","Filetes de ternera (2 unid.)","Filetes lomo de cerdo (2 unid.)","Filete de atún fresco","Huevos (docena)","Atún en lata (2)","Jamón serrano","Jamón cocido","Queso rallado","Queso feta (40g)"],
-  "Verduras":["Bolsa ensalada variada","Espinacas frescas","Espárragos trigueros","Champiñones laminados (150g)","Pimiento rojo","Pimiento verde","Tomates (3)","Aguacate","Cebolla"],
-  "Despensa":["Aceite de oliva","Limones (2)","Ajos","Aceitunas negras","Orégano","Sal y pimienta"],
-};
-
-const estado={};
-plan.forEach(d=>d.platos.forEach(p=>{estado[d.dia+p.tipo]={nombre:p.n,original:p.n,activo:true};}));
-const shopState={};
-let currentScreen='menu';
-let currentTab='menu';
+const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes"];
+const KEY="menu_v2";
+let semana=null;
 let altKey=null;
-let recipeFrom='menu';
+let recipeFrom="menu";
+const shopState={};
 
-function setWeek(){
-  const now=new Date();
-  const days=['dom','lun','mar','mié','jue','vie','sáb'];
-  const d=now.getDate();
-  const m=now.toLocaleString('es',{month:'short'});
-  document.getElementById('weekBadge').textContent=`Semana del ${d} ${m}`;
+function generarMenu(){
+  const shuffled=[...platos].sort(()=>Math.random()-.5).slice(0,10);
+  semana=DIAS.map((dia,i)=>({dia,almuerzo:shuffled[i*2].id,cena:shuffled[i*2+1].id}));
+  save();
 }
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(semana));}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)semana=JSON.parse(s);else generarMenu();}catch(e){generarMenu();}}
+function byId(id){return platos.find(p=>p.id===id);}
 
 function goScreen(s){
   document.querySelectorAll('.screen').forEach(el=>el.classList.remove('on'));
   document.getElementById('s-'+s).classList.add('on');
-  currentScreen=s;
-  if(s==='menu') renderMenu();
+  if(s==='menu')renderMenu();
 }
 
 function switchTab(tab){
-  currentTab=tab;
   document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('on'));
   document.getElementById('nav-'+tab).classList.add('on');
-  if(tab==='menu'){goScreen('menu');}
-  else if(tab==='lista'){goScreen('lista');renderLista();}
-  else if(tab==='tips'){goScreen('tips');}
+  if(tab==='lista'){goScreen('lista');renderLista();}
+  else if(tab==='tips')goScreen('tips');
+  else goScreen('menu');
 }
 
 function renderMenu(){
-  const quitados=Object.values(estado).filter(e=>!e.activo).length;
-  const total=Object.keys(estado).length;
-  let html=plan.map(d=>`
-    <div class="day-head">${d.dia}</div>
-    ${d.platos.map(p=>{
-      const key=d.dia+p.tipo;
-      const e=estado[key];
-      const nombre=e.nombre;
-      return `<div class="meal-card${e.activo?'':' off'}" onclick="handleMealClick('${key}','${nombre}','${p.n}',${!e.activo})">
-        <div class="meal-dot${p.tipo==='Cena'?' cena':''}"></div>
-        <div class="meal-info">
-          <div class="meal-tipo">${p.tipo}</div>
-          <div class="meal-nombre">${nombre}</div>
-        </div>
-        <div class="meal-arrow">${e.activo?'›':'↩'}</div>
+  let html=semana.map(item=>{
+    const a=byId(item.almuerzo),c=byId(item.cena);
+    return `<div class="day-head">${item.dia}</div>
+      <div class="meal-card" onclick="openAlt('${item.dia}','almuerzo')">
+        <div class="meal-dot"></div>
+        <div class="meal-info"><div class="meal-tipo">Almuerzo</div><div class="meal-nombre">${a.n}</div></div>
+        <div class="meal-arrow">↕</div>
+      </div>
+      <div class="meal-card mini" onclick="verReceta(${a.id},'menu')">
+        <div class="meal-dot" style="background:transparent;width:7px;"></div>
+        <div class="meal-info"><div class="meal-tipo">Ver receta →</div></div>
+      </div>
+      <div class="meal-card" onclick="openAlt('${item.dia}','cena')">
+        <div class="meal-dot cena"></div>
+        <div class="meal-info"><div class="meal-tipo">Cena</div><div class="meal-nombre">${c.n}</div></div>
+        <div class="meal-arrow">↕</div>
+      </div>
+      <div class="meal-card mini" onclick="verReceta(${c.id},'menu')">
+        <div class="meal-dot" style="background:transparent;width:7px;"></div>
+        <div class="meal-info"><div class="meal-tipo">Ver receta →</div></div>
       </div>`;
-    }).join('')}`).join('');
-
-  const confirmHtml=`<div class="confirm-bar" style="margin-top:20px;">
-    <div class="confirm-bar-txt">${quitados===0?`<span>${total} platos</span> en el menú. Toca cualquier plato para cambiarlo o ver la receta.`:`<span>${total} platos</span> listos.`}</div>
-    <button class="btn-confirm" onclick="confirmar()">Ir a la lista de la compra</button>
+  }).join('');
+  html+=`<div class="confirm-bar">
+    <div class="confirm-bar-txt">Toca <span>↕</span> para cambiar un plato. Toca <span>Ver receta</span> para ver los pasos.</div>
+    <button class="btn-confirm" onclick="switchTab('lista')">Ver lista de la compra</button>
+    <button class="btn-new" onclick="nuevoMenu()">🔀 Nuevo menú esta semana</button>
   </div>`;
-
-  document.getElementById('menu-list').innerHTML=html+confirmHtml;
+  document.getElementById('menu-list').innerHTML=html;
 }
 
-function handleMealClick(key,nombre,original,estaOff){
-  if(estaOff){
-    estado[key].activo=true;
-    estado[key].nombre=estado[key].original;
-    renderMenu();
-  } else {
-    openAlt(key,nombre,original);
+function nuevoMenu(){
+  if(confirm("¿Generar un menú completamente nuevo para esta semana?")){
+    generarMenu();renderMenu();
   }
 }
 
-function openAlt(key,nombre,original){
-  altKey=key;
-  document.getElementById('alt-title').textContent=nombre;
-  document.getElementById('alt-sub').textContent='Toca una alternativa para cambiarla, o mantén la actual.';
-  const alts=(alternativas[original]||alternativas[nombre]||[]);
-  document.getElementById('alt-options').innerHTML=alts.map(a=>`
-    <div class="alt-card" onclick="elegirAlt('${a.n}')">
-      <span class="alt-name">${a.n}</span>
-      <span class="alt-min">${a.min}</span>
+function openAlt(dia,tipo){
+  altKey={dia,tipo};
+  const item=semana.find(i=>i.dia===dia);
+  const actualId=tipo==='almuerzo'?item.almuerzo:item.cena;
+  const actual=byId(actualId);
+  const usados=new Set(semana.flatMap(i=>[i.almuerzo,i.cena]));
+  const opciones=platos.filter(p=>!usados.has(p.id)).sort(()=>Math.random()-.5).slice(0,5);
+  document.getElementById('alt-title').textContent=actual.n;
+  document.getElementById('alt-options').innerHTML=opciones.map(p=>
+    `<div class="alt-card" onclick="elegirAlt(${p.id})">
+      <span class="alt-name">${p.n}</span><span class="alt-min">${p.min}</span>
     </div>`).join('');
-  document.getElementById('keep-btn').style.display='block';
   goScreen('alt');
 }
 
-function elegirAlt(nombre){
+function elegirAlt(id){
   if(altKey){
-    estado[altKey].nombre=nombre;
-    estado[altKey].activo=true;
+    const item=semana.find(i=>i.dia===altKey.dia);
+    item[altKey.tipo]=id;
+    save();
   }
   goScreen('menu');
 }
 
-function keepOriginal(){
-  goScreen('menu');
-}
-
-function confirmar(){
-  switchTab('lista');
-}
-
-function verReceta(nombre,from){
+function verReceta(id,from){
   recipeFrom=from;
-  const r=recetas[nombre];
-  if(!r){return;}
-  document.getElementById('r-title').textContent=nombre;
+  const r=byId(id);
+  document.getElementById('r-title').textContent=r.n;
   document.getElementById('r-meta').innerHTML=`<span class="recipe-tag">${r.min}</span><span class="recipe-tag">bajo en hidratos</span>`;
   document.getElementById('r-ing').innerHTML=r.ing.map(i=>`<div class="ing-item">${i}</div>`).join('');
-  document.getElementById('r-steps').innerHTML=r.pasos.map((p,i)=>`<div class="step-item"><div class="step-num">${i+1}</div><div class="step-txt">${p}</div></div>`).join('');
+  document.getElementById('r-steps').innerHTML=r.pasos.map((p,i)=>
+    `<div class="step-item"><div class="step-num">${i+1}</div><div class="step-txt">${p}</div></div>`).join('');
   goScreen('recipe');
 }
 
 function renderLista(){
-  const cats=JSON.parse(JSON.stringify(shopBase));
-  let html=Object.entries(cats).map(([cat,items])=>`
-    <div class="cat-label">${cat}</div>
-    ${items.map((item,i)=>{
+  const ids=semana.flatMap(i=>[i.almuerzo,i.cena]);
+  const todos=ids.map(id=>byId(id));
+  const raw=todos.flatMap(p=>p.ing);
+  const grupos={"Proteínas":[],"Verduras y frescos":[],"Lácteos y huevos":[],"Despensa":[]};
+  const proteinas=["pollo","pechuga","salmón","merluza","atún","bacalao","gamba","sepia","rape","caballa","ternera","cerdo","lomo","hamburguesa","costilla","pavo","pulpo","boquerón","jamón","chorizo","solomillo","dorada","mozzarella rel"];
+  const lacteos=["huevo","queso","mozzarella","feta","roquefort","nata"];
+  const verduras=["espárrag","champiñón","espinaca","pimiento","tomate","calabacín","brócoli","berenjena","cebolla","ajo","lechuga","rúcula","seta","zanahoria","pepino","aguacate","piñon","nuez"];
+  const seen=new Set();
+  raw.forEach(item=>{
+    const lower=item.toLowerCase();
+    const key=lower.split(',')[0].trim();
+    if(seen.has(key))return;
+    seen.add(key);
+    if(proteinas.some(p=>lower.includes(p)))grupos["Proteínas"].push(item);
+    else if(lacteos.some(p=>lower.includes(p)))grupos["Lácteos y huevos"].push(item);
+    else if(verduras.some(p=>lower.includes(p)))grupos["Verduras y frescos"].push(item);
+    else grupos["Despensa"].push(item);
+  });
+  ["Aceite de oliva","Sal y pimienta","Limones (2)"].forEach(b=>{
+    const k=b.toLowerCase();if(!seen.has(k)){seen.add(k);grupos["Despensa"].push(b);}
+  });
+  let html=Object.entries(grupos).filter(([,items])=>items.length).map(([cat,items])=>
+    `<div class="cat-label">${cat}</div>`+
+    items.map((item,i)=>{
       const key=cat+'-'+i;
-      if(shopState[key]===undefined) shopState[key]=false;
+      if(shopState[key]===undefined)shopState[key]=false;
       return `<div class="shop-item${shopState[key]?' done':''}" id="si-${key}" onclick="toggleShop('${key}')">
         <div class="cb${shopState[key]?' ticked':''}" id="cb-${key}"></div>
         <span class="shop-txt">${item}</span>
       </div>`;
-    }).join('')}`).join('');
+    }).join('')
+  ).join('');
   document.getElementById('shop-content').innerHTML=html;
 }
 
@@ -361,13 +327,14 @@ function toggleShop(key){
   document.getElementById('cb-'+key).classList.toggle('ticked',shopState[key]);
 }
 
-function resetShop(){
-  Object.keys(shopState).forEach(k=>shopState[k]=false);
-  renderLista();
+function resetShop(){Object.keys(shopState).forEach(k=>shopState[k]=false);renderLista();}
+
+function setWeek(){
+  const now=new Date();
+  document.getElementById('weekBadge').textContent=`Semana del ${now.getDate()} ${now.toLocaleString('es',{month:'short'})}`;
 }
 
-setWeek();
-renderMenu();
+setWeek();load();renderMenu();
 </script>
 </body>
 </html>
